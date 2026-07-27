@@ -65,9 +65,10 @@
                     <span class="job-dates">Aug 2016 - Aug 2018</span>
                 </div>
                 <ul class="job-bullets">
-                    <li>Built an end-to-end GD&amp;T automation pipeline using the deep learning object detection framework YOLO for symbol detection in mechanical engineering drawings, achieving 83% average precision (AP).</li>
-                    <li>Created and curated a labeled training dataset by generating 3D CAD models and 2D engineering drawings of gearbox components in Siemens UG NX, to support model training and validation.</li>
-                    <li>Led a cross-functional team to execute Design Failure Mode &amp; Effects Analysis (DFMEA) eliminating critical design risks.</li>
+                    <li>Redesigned automotive gearbox components using Romax Designer simulation, increasing torque capacity by 25%.</li>
+                    <li>Ran tolerance stack-up analysis that set design criteria across gearbox assemblies, including coupling and bearing sizing and whether a synchronizer blocker ring could be welded to a gear.</li>
+                    <li>Produced the 3D CAD models and production drawings for those components in UG-NX (Unigraphics).</li>
+                    <li>Led cross-functional Design Failure Mode &amp; Effects Analysis (DFMEA) that caught and eliminated six critical design risks before production release.</li>
                 </ul>
             </div>
             <div style="clear: both;"></div>
@@ -134,45 +135,122 @@
         <div style="display:flex;flex-direction: column;" id="projects">
             <h1>Projects</h1>
 
+            <div class="project-tabs">
+                <button class="project-tab active" data-tab="mech">Computational &amp; Experimental Mechanics</button>
+                <button class="project-tab" data-tab="ai">AI &amp; Machine Learning</button>
+            </div>
+
+            <div class="project-group active" data-group="mech">
+
             <div class="project-entry">
                 <div class="project-header">
-                    <span class="project-title">Large Language Model (LLM) from Scratch</span>
+                    <span class="project-title">Nonlinear Finite Element Solver for Tissue Growth and Remodeling <span class="project-sep">|</span> <a href="https://github.com/Aswanth0704/nonlinear-fea-openmp">GitHub</a></span>
+                    <span class="project-stack">C++, OpenMP, HPC</span>
+                </div>
+                <ul class="job-bullets">
+                    <li>Developed a multiphysics finite element wound healing solver in C++ coupling displacement, cell density, chemical transport, and tissue microstructure.</li>
+                    <li>Sped up the solver 4&ndash;5x on 12 threads using OpenMP parallelization and HPC cluster runs, with sparse BiCGSTAB solves at each nonlinear iteration.</li>
+                    <li>Cut the cost of calibrating model parameters to experimental data by training Gaussian Process surrogates in place of repeated FEA simulations.</li>
+                </ul>
+            </div>
+
+            <div class="project-entry">
+                <div class="project-header">
+                    <span class="project-title">Inverse FEA Characterization of Soft Tissue via Spherical Indentation</span>
+                    <span class="project-stack">FEBio, Python, HPC</span>
+                </div>
+                <ul class="job-bullets">
+                    <li>Built a nonlinear implicit transient finite element model of micro-indentation with large-deformation contact, biphasic poroelastic fluid&ndash;solid coupling, and a Neo-Hookean solid with generalized Maxwell (Prony-series) viscoelasticity, solved with the PARDISO direct sparse solver.</li>
+                    <li>Automated a 320-run Sobol design-of-experiments campaign on 128-core HPC nodes, replacing a sequential gradient-based optimizer that would have needed roughly 2 months of serial solve time.</li>
+                    <li>Trained a PCA and Gaussian Process surrogate of the FE force response that cut a ~3-hour simulation to milliseconds, making MCMC Bayesian calibration practical and yielding full parameter posteriors rather than point estimates.</li>
+                    <li>Recovered elastic modulus and viscoelastic relaxation parameters to within experimental noise (RMSE 0.07&ndash;0.25 mN) across six samples, and used the posteriors to show permeability was unidentifiable at the tested loading rate.</li>
+                </ul>
+            </div>
+
+            <div class="project-entry">
+                <div class="project-header">
+                    <span class="project-title">Order Reduction and Stability of Time-Delayed and Non-Smooth Dynamical Systems</span>
+                    <span class="project-stack">Nonlinear Dynamics, DDEs, MATLAB</span>
+                </div>
+                <ul class="job-bullets">
+                    <li>Built a framework for reducing and analyzing scalable and hybrid delay differential equations: Galerkin order reduction, Lyapunov-like exponents for stability in parameter space, and arc-length continuation with harmonic balance for periodic solutions on stability boundaries.</li>
+                    <li>Applied it to fluid-elastic instability of cross-flow heat-exchanger tubes, modeling the tube as an Euler&ndash;Bernoulli cantilever with fluid loading as added mass, added damping, and a time-delayed displacement term.</li>
+                    <li>Handled the sign-function nonlinearity from asymmetric cladding contact by exploiting solution scalability, producing stability charts for heat-exchanger designers in a setting motivated by nuclear steam generator safety.</li>
+                    <li>Extended the method of averaging to a time-delayed piecewise-linear Mathieu equation using non-analytic piecewise-linear basis functions, and validated the averaged solutions against direct numerical integration.</li>
+                </ul>
+            </div>
+
+            <div class="project-entry">
+                <div class="project-header">
+                    <span class="project-title">Reduced-Order Models for MEMS (Reimplementation of Nayfeh et al., 2005)</span>
+                    <span class="project-stack">ROM, MATLAB/Python</span>
+                </div>
+                <ul class="job-bullets">
+                    <li>Reimplemented the reduced-order modeling approach of Nayfeh, Younis &amp; Abdel-Rahman (<i>Nonlinear Dynamics</i>, 2005) for electrostatically actuated MEMS, capturing the nonlinear coupled electromechanical response with a low-dimensional model.</li>
+                </ul>
+            </div>
+
+            <div class="project-entry">
+                <div class="project-header">
+                    <span class="project-title">Torque Vectoring for Electric Vehicles</span>
+                    <span class="project-stack">Vehicle Dynamics, Controls</span>
+                </div>
+                <ul class="job-bullets">
+                    <li>Designed a torque-vectoring system for a rear-wheel-driven prototype.</li>
+                    <li>Developed a PID controller for yaw-rate tracking with torque distributed to each wheel.</li>
+                </ul>
+            </div>
+
+            <div class="project-entry">
+                <div class="project-header">
+                    <span class="project-title">Dynamic Analysis of the Peaucellier&ndash;Lipkin Linkage</span>
+                    <span class="project-stack">Multibody Dynamics, MATLAB</span>
+                </div>
+                <ul class="job-bullets">
+                    <li>Carried out kinematic analysis and animated the linkage motion in MATLAB.</li>
+                    <li>Evaluated the motion of the linkage from known internal forces and torques using forward dynamics analysis, and recovered those forces and torques via inverse dynamics.</li>
+                </ul>
+            </div>
+            </div>
+
+            <div class="project-group" data-group="ai">
+
+            <div class="project-entry">
+                <div class="project-header">
+                    <span class="project-title">Large Language Model (LLM) from Scratch <span class="project-sep">|</span> <a href="https://github.com/Aswanth0704/mini-gpt">GitHub</a></span>
                     <span class="project-stack">PyTorch, GPU</span>
                 </div>
                 <ul class="job-bullets">
                     <li>Implemented a GPT-style transformer language model from scratch in PyTorch, including multi-head self-attention, causal masking, training, and inference pipelines.</li>
                     <li>Fine-tuned pretrained transformer models for instruction following and text classification, demonstrating transfer learning.</li>
                 </ul>
-                <p class="project-links"><a href="https://github.com/Aswanth0704/mini-gpt">GitHub</a></p>
             </div>
 
             <div class="project-entry">
                 <div class="project-header">
-                    <span class="project-title">Reinforcement Learning with Human Feedback (RLHF)</span>
+                    <span class="project-title">Reinforcement Learning with Human Feedback (RLHF) <span class="project-sep">|</span> <a href="https://github.com/Aswanth0704/Reinforcement-Learning-with-Human-Feedback-RLHF-">GitHub</a></span>
                     <span class="project-stack">PyTorch</span>
                 </div>
                 <ul class="job-bullets">
                     <li>Built an end-to-end RLHF pipeline from pretraining, supervised fine-tuning, and Proximal Policy Optimization (PPO) from scratch using a custom miniGPT framework, including reward modeling from human preference data and KL-regularised policy optimization.</li>
                     <li>Implemented PPO and GAE and trained a GPT-2 model for summarization on the OpenAI summarize dataset, aligning generations with desired outputs and replicating key aspects of InstructGPT-style learning.</li>
                 </ul>
-                <p class="project-links"><a href="https://github.com/Aswanth0704/Reinforcement-Learning-with-Human-Feedback-RLHF-">GitHub</a></p>
             </div>
 
             <div class="project-entry">
                 <div class="project-header">
-                    <span class="project-title">Multimodal Vision-Language Model from Scratch</span>
+                    <span class="project-title">Multimodal Vision-Language Model from Scratch <span class="project-sep">|</span> <a href="https://github.com/Aswanth0704/Multimodal-Vision-Language-Model-from-Scratch-Pytorch">GitHub</a></span>
                     <span class="project-stack">PyTorch</span>
                 </div>
                 <ul class="job-bullets">
                     <li>Built a Vision–Language Model in PyTorch from scratch, implementing a SigLIP-style vision encoder and a Gemma-style causal Language Model (multi-head attention, Rotary Position Embedding (RoPE)).</li>
                     <li>Implemented a PaliGemma-like multimodal pipeline, aligning image embeddings with text tokens for image conditioned generation and an end-to-end image-to-text inference stack.</li>
                 </ul>
-                <p class="project-links"><a href="https://github.com/Aswanth0704/Multimodal-Vision-Language-Model-from-Scratch-Pytorch">GitHub</a></p>
             </div>
 
             <div class="project-entry">
                 <div class="project-header">
-                    <span class="project-title">Robotic Arm Manipulation with Reinforcement Learning</span>
+                    <span class="project-title">Robotic Arm Manipulation with Reinforcement Learning <span class="project-sep">|</span> <a href="https://github.com/Aswanth0704/td3-robosuite-door">GitHub</a></span>
                     <span class="project-stack">PyTorch</span>
                 </div>
                 <ul class="job-bullets">
@@ -180,12 +258,11 @@
                     <li>Developed a custom physics-based simulation environment using RoboSuite (MuJoCo) with Gym wrappers, successfully learning door-opening behaviour.</li>
                     <li>Built a modular training and evaluation framework with experiment tracking and hyperparameter tuning.</li>
                 </ul>
-                <p class="project-links"><a href="https://github.com/Aswanth0704/td3-robosuite-door">GitHub</a></p>
             </div>
 
             <div class="project-entry">
                 <div class="project-header">
-                    <span class="project-title">Fine-tuned Vision Transformer (ViT) for Breast Cancer Classification on MedMNIST</span>
+                    <span class="project-title">Fine-tuned Vision Transformer (ViT) for Breast Cancer Classification on MedMNIST <span class="project-sep">|</span> <a href="https://github.com/Aswanth0704/vision-transformer-medical-imaging">GitHub</a></span>
                     <span class="project-stack">PyTorch</span>
                 </div>
                 <ul class="job-bullets">
@@ -193,19 +270,17 @@
                     <li>Built an end-to-end medical image classification pipeline using HuggingFace Transformers, ViTImageProcessor, and transfer learning from ImageNet-pretrained weights.</li>
                     <li>Evaluated model performance with confusion matrices, per-class precision/recall analysis, and ROC-AUC curves to assess diagnostic reliability across clinical decision thresholds.</li>
                 </ul>
-                <p class="project-links"><a href="https://github.com/Aswanth0704/vision-transformer-medical-imaging">GitHub</a></p>
             </div>
 
             <div class="project-entry">
                 <div class="project-header">
-                    <span class="project-title">EfficientNet-Based Image Classification</span>
+                    <span class="project-title">EfficientNet-Based Image Classification <span class="project-sep">|</span> <a href="https://github.com/Aswanth0704/EffificentNetPytorch">GitHub</a></span>
                     <span class="project-stack">PyTorch</span>
                 </div>
                 <ul class="job-bullets">
                     <li>Implemented and trained an EfficientNet-based CNN using PyTorch, leveraging compound scaling of depth, width, and resolution to optimize performance.</li>
                     <li>Validated on ImageNet, achieving a &gt;5% improvement in Top-1 accuracy compared to ResNet-50 under similar FLOPS.</li>
                 </ul>
-                <p class="project-links"><a href="https://github.com/Aswanth0704/EffificentNetPytorch">GitHub</a></p>
             </div>
 
             <div class="project-entry">
@@ -220,25 +295,24 @@
 
             <div class="project-entry">
                 <div class="project-header">
-                    <span class="project-title">Biomedical Knowledge Graph for Wound Healing Signaling Networks</span>
+                    <span class="project-title">Biomedical Knowledge Graph for Wound Healing Signaling Networks <span class="project-sep">|</span> <a href="https://github.com/Aswanth0704/knowledge_graph_tissue_growth_skin">GitHub</a></span>
                     <span class="project-stack">NetworkX, pyvis</span>
                 </div>
                 <ul class="job-bullets">
                     <li>Engineered a biomedical knowledge graph modeling 190 molecular entities and 307 directional relationships across 7 signaling pathways and 4 wound healing phases.</li>
                     <li>Built graph analysis tools, including betweenness centrality hub detection, DFS-based signaling cascade tracing, and phase-specific subgraph extraction, deployed as an interactive web visualization with filterable biological annotations.</li>
                 </ul>
-                <p class="project-links"><a href="https://github.com/Aswanth0704/knowledge_graph_tissue_growth_skin">GitHub</a></p>
             </div>
 
             <div class="project-entry">
                 <div class="project-header">
-                    <span class="project-title">FitShot: Multi-Agent Fitness Planning System</span>
+                    <span class="project-title">FitShot: Multi-Agent Fitness Planning System <span class="project-sep">|</span> <a href="https://github.com/Aswanth0704/Fitshot-Agent">GitHub</a></span>
                     <span class="project-stack">Google ADK</span>
                 </div>
                 <ul class="job-bullets">
                     <li>Designed a sequential multi-agent pipeline using Google ADK and Gemini models to automate fitness profiling, workout generation, and nutrition planning via deterministic state-driven agent orchestration.</li>
                 </ul>
-                <p class="project-links"><a href="https://github.com/Aswanth0704/Fitshot-Agent">GitHub</a></p>
+            </div>
             </div>
 
             <div style="clear: both;"></div>
@@ -246,6 +320,24 @@
     </div>
     <!-- <script src="js/pixi.min.js"></script> -->
     <!-- <script src="js/profile-pic.js"></script> -->
+    <script>
+        (function () {
+            var section = document.getElementById('projects');
+            if (!section) return;
+            section.classList.add('js-tabs');
+            section.querySelectorAll('.project-tab').forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    var name = tab.dataset.tab;
+                    section.querySelectorAll('.project-tab').forEach(function (t) {
+                        t.classList.toggle('active', t === tab);
+                    });
+                    section.querySelectorAll('.project-group').forEach(function (g) {
+                        g.classList.toggle('active', g.dataset.group === name);
+                    });
+                });
+            });
+        })();
+    </script>
 </body>
 
 </html>
